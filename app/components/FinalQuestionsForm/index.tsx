@@ -281,7 +281,7 @@ const FinalQuestionsForm = ({
               title="Business Details"
             /> */}
             <div className="flex flex-col space-y-12">
-              <div className="flex flex-col mt-8 space-y-2 w-full">
+              {/* <div className="flex flex-col mt-8 space-y-2 w-full">
                 <p className="text-grayCustom font-bold text-[1.25rem]">Business Name</p>
                   <input
                     type="text"
@@ -292,7 +292,7 @@ const FinalQuestionsForm = ({
                     placeholder="Company name"
                     id="insured_company_name"
                     maxLength={255}
-                  />
+                  /> */}
                   {/* <div className="pt-3">
                     <Checkbox
                       label="My trading name is different"
@@ -302,7 +302,7 @@ const FinalQuestionsForm = ({
                       id="is_trading_name_different"
                     />
                   </div> */}
-              </div>
+              {/* </div> */}
 
               {/* {finalQuestionsDetails?.is_trading_name_different && (
                 <div className="flex flex-col mt-8 space-y-3 sm:flex-row sm:justify-between sm:space-y-0 sm:space-x-4 md:space-y-0">

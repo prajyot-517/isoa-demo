@@ -2,7 +2,7 @@ import isoa_logo from "app/assets/icon/isoa_logo.png";
 
 const Header = () => {
   return (
-    <header className="w-full h-24 px-0 py-4 m-0 flex items-center leading-normal text-black bg-brown-blue-gradient shadow-xl border border-b-1">
+    <header className="w-full h-24 px-0 py-4 m-0 flex items-center leading-normal text-black bg-blue-gradient shadow-xl border border-b-1">
       <div className="mx-auto max-w-[1536px] px-5 sm:px-10 flex justify-between items-center w-full md:px-28 3xl:px-40">
         <div className="flex items-center">
           <a

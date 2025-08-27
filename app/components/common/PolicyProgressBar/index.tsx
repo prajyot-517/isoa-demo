@@ -192,7 +192,7 @@ const PolicyProgressBar: React.FC<PolicyProgressBarProps> = ({
               );
             })}
 
-            {currentStep > 6 && (
+            {currentStep > 5 && (
               <li className="flex text-[#B1B1B1] md:hidden">
                 <div className="md:border-r flex justify-center items-center space-x-2 md:border-gray-300 my-1 py-3 md:px-6 flex-1 whitespace-nowrap text-lg font-bold">
                   <span>
@@ -204,7 +204,7 @@ const PolicyProgressBar: React.FC<PolicyProgressBarProps> = ({
             )}
           </ul>
           <div className="text-secondaryBg font-bold md:hidden">
-            {currentStep > 6 ? 6 : currentStep}/6
+            {currentStep > 5 ? 5 : currentStep}/5
           </div>
         </div>
       </div>
@@ -213,7 +213,7 @@ const PolicyProgressBar: React.FC<PolicyProgressBarProps> = ({
         <div
           style={{
             width: `${
-              currentStep < 7 && isLargeScreen
+              currentStep < 6 && isLargeScreen
                 ? `calc(${screenWidthPercentage}%)`
                 : "100%"
             } `,
@@ -251,12 +251,12 @@ const PolicyProgressBar: React.FC<PolicyProgressBarProps> = ({
             } bg-secondaryBg max-w-full h-full absolute inset-0 transition-width ease-in duration-200`}
             style={{
               width:
-                currentStep > 6
+                currentStep > 5
                   ? "100%"
                   : currentStep === 1
                   ? isLargeScreen
                     ? elementOffset +
-                      ((subStep + (subStep - 1)) * elementWidth) / 6
+                      ((subStep + (subStep - 1)) * elementWidth) / 5
                     : `calc(${25 * subStep}%)`
                   : isLargeScreen
                   ? elementOffset + elementWidth / 2

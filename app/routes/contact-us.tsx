@@ -56,6 +56,19 @@ export async function loader({ request }: LoaderFunctionArgs) {
   //     response: {},
   //   });
   // }
+
+return json(
+    {
+      env: {
+        RECAPTCHA_SITEKEY: process.env.RECAPTCHA_SITEKEY,
+      },
+      response: {},
+    },
+    {
+      headers: { "Set-Cookie": await commitSession(session) },
+    }
+  );
+
 }
 
 const initialDataForContactUs = {
@@ -308,9 +321,9 @@ const ContactUs = () => {
                       <h1 className="font-black md:text-2xl">Claims</h1>
                       <p>
                         We're here to support you 24/7, if you need claim just
-                        give us call on our cyber claims hotline{" "}
-                        <span className="text-secondary">((800) 244-1180)</span>.
-                        Remember to have your policy number handy, so our Cyber
+                        give us call on our health claims hotline{" "}
+                        <span className="text-secondary">(800) 244-1180</span>.
+                        Remember to have your policy number handy, so our Health
                         Insurance Specialists can get up to speed quickly.
                       </p>
                     </div>
@@ -365,7 +378,7 @@ const ContactUs = () => {
                           <div className="flex flex-col justify-center ">
                             <div className="flex border border-primaryBg rounded-lg w-full">
                               <span className="pl-4 py-[10px] pr-2 text-primaryBg">
-                                +91
+                                +1
                               </span>
                               <input
                                 type="tel"

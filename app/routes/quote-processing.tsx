@@ -279,7 +279,8 @@ const QuoteProcessing = () => {
 
     formData.append(
       "insured_company_name",
-      finalQuestionsDetails?.insured_company_name
+      // finalQuestionsDetails?.insured_company_name
+      contactDetails?.insured_contact_name
     );
 
     formData.append(
@@ -624,7 +625,8 @@ export async function action({ request }: ActionFunctionArgs) {
       };
 
       const finalQuestions: any = {
-        insured_company_name: formData.get("insured_company_name"),
+        // insured_company_name: formData.get("insured_company_name"),
+        insured_company_name: insured_contact_name,
         policy_inception_date: formData.get("policy_inception_date"),
       };
 
