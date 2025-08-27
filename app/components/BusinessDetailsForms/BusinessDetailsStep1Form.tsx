@@ -37,18 +37,18 @@ const BusinessDetailsStep1Form: React.FC<props> = ({
   const [ageError, setAgeError] = useState("");
 
   const schoolList = [
-  "Philander Smith College (AR)",
-  "Mitchell College (CT)",
-  "Smithsonian Institute (DC)",
-  "Summit Christain School (FL)",
-  "Summit Christain Academy (KS)",
-  "Smith College (MA)",
-  "Summit Christain Academy (KY)",
-  "Summit University of Louisiana (LA)",
-  "Massachusetts Institute of Technology (VA)",
-  "University of Arkansas Fort Smith (AR)",
-  "Smithsonians National Zoo and Conversation Biology Institute (DC)",
-];
+    "Philander Smith College (AR)",
+    "Mitchell College (CT)",
+    "Smithsonian Institute (DC)",
+    "Summit Christain School (FL)",
+    "Summit Christain Academy (KS)",
+    "Smith College (MA)",
+    "Summit Christain Academy (KY)",
+    "Summit University of Louisiana (LA)",
+    "Massachusetts Institute of Technology (VA)",
+    "University of Arkansas Fort Smith (AR)",
+    "Smithsonians National Zoo and Conversation Biology Institute (DC)",
+  ];
 
   useEffect(() => {
     setSearchTerm(value);
@@ -81,7 +81,9 @@ const BusinessDetailsStep1Form: React.FC<props> = ({
         <Form className="max-w-[760px] mx-auto">
           <div className="flex flex-col justify-center items-center font-extrabold text-2xl text-primary space-y-8">
             <div className="flex items-center space-x-4 w-full">
-              <label htmlFor="industry_code" className="w-40">My visa status</label>
+              <label htmlFor="industry_code" className="w-40">
+                My visa status
+              </label>
               <select
                 name="visa_status"
                 value={businessDetails?.visa_status || ""}
@@ -177,7 +179,7 @@ const BusinessDetailsStep1Form: React.FC<props> = ({
                       setShowList(true);
                     }}
                     placeholder="Search school"
-                    className={`w-full bg-transparent border-b-2 border-primaryBg outline-none text-lg ${
+                    className={`w-full mt-[-4px] bg-transparent border-b-2 border-primaryBg outline-none text-lg lg:w-[18rem] ${
                       businessDetails?.visa_status === "Dependent F2/J2 visa" ||
                       businessDetails?.visa_status === "Non-student"
                         ? "bg-gray-100 cursor-not-allowed"
@@ -232,10 +234,15 @@ const BusinessDetailsStep1Form: React.FC<props> = ({
                         setAgeError("");
                       }
                     }}
-                    className="w-full bg-transparent border-b-2 border-primaryBg outline-none text-lg"
+                    className="w-full mt-[-4px] bg-transparent border-b-2 border-primaryBg outline-none text-lg lg:w-[18rem]"
                     value={businessDetails?.age}
                     id="age"
                   />
+                  {ageError && (
+                    <p className="text-red-500 text-sm font-medium whitespace-nowrap">
+                      {ageError}
+                    </p>
+                  )}
                 </div>
                 {/* <div className="mt-3 hidden md:block">
                   <QuestionTooltip tooltipContent="Minimum revenue required is $1" />
@@ -250,15 +257,7 @@ const BusinessDetailsStep1Form: React.FC<props> = ({
                   </p>
                 )}
               </div> */}
-
-              <div className="flex justify-center mr-4 sm:mr-0">
-                {ageError && (
-                  <p className="text-red-500 text-sm font-medium whitespace-nowrap">
-                    {ageError}
-                  </p>
-                )}
-              </div>
-
+              
             </div>
           </div>
 
@@ -370,7 +369,6 @@ const BusinessDetailsStep1Form: React.FC<props> = ({
                 </div>
               </div>
             )}
-
           </div>
         </Form>
       </div>

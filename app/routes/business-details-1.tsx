@@ -426,7 +426,7 @@ export default function BusinessDetailsStep1() {
           <div className="sm:px-10 md:px-28 lg:px-40">
             <div className="px-4 pt-16 pb-10 sm:px-0 md:pt-20 md:pb-16">
               <h1 className="font-black text-3xl text-primaryBg">
-                Tell us about your business
+                Tell us about yourself
               </h1>
             </div>
 

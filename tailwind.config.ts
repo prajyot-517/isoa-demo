@@ -39,8 +39,9 @@ export default {
       backgroundImage: {
         "custom-gradient":
           "linear-gradient(to right, #6100a5, #8241aa, #b93499, #ec0677)",
-          "brown-blue-gradient": "linear-gradient(286deg, #B34B76 0%, #8CA4D6 100%)",
-          "blue-brown-gradient": "linear-gradient(286deg, #8CA4D6 0%, #B34B76 100%)"
+          // "brown-blue-gradient": "linear-gradient(286deg, #B34B76 0%, #8CA4D6 100%)",
+          "blue-gradient":"linear-gradient(180deg, #d7ecfa 0%, #bfe3fa 50%, #a9d8f9 100%)",
+          // "blue-brown-gradient": "linear-gradient(286deg, #8CA4D6 0%, #B34B76 100%)"
       },
     },
     screens: {

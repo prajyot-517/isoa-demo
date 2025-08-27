@@ -564,7 +564,7 @@ const Quote = () => {
             </div>
           )}
 
-          <div className="flex justify-center bg-[#B6E2FD]">
+          <div className="flex justify-center bg-blue-gradient">
             <div className="max-w-[1536px] w-full">
               <div className=" sm:px-10 md:px-[2.25rem] lg:px-[2.5rem] xl:px-[4rem] 2xl:px-[6.25rem] 3xl:px-40">
                 <div className="flex py-20">

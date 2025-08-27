@@ -6,7 +6,7 @@ const ContactUsIcon = () => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <circle cx="59.0625" cy="59.0625" r="59.0625" fill="#C496FF" />
+      <circle cx="59.0625" cy="59.0625" r="59.0625" fill="#A97155" />
       <rect
         x="32.3281"
         y="41.0312"

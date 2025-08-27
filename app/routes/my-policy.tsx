@@ -67,6 +67,7 @@ const MyPolicy = () => {
   const policyId = searchParams.get("policyId");
   const submit = useSubmit();
   const data = response?.data?.policies[0];
+
   const [documentNameForDownload, setDocumentNameForDownload] = useState("");
   const [renewalPolicy, setRenewalPolicy] = useState<any>(null);
   const actionData: any = useActionData();
@@ -294,9 +295,9 @@ const MyPolicy = () => {
           ) : (
             <div className="mt-[2px] md:mt-1"></div>
           )}
-          <div className="flex justify-center bg-[#B6E2FD]">
+          <div className="flex justify-center bg-white">
             <div className="max-w-[1536px] w-full">
-              <div className="px-9 pt-12  text-white h-52 md:h-72 md:px-16 lg:px-48 md:pt-16">
+              <div className="px-9 pt-12  text-primaryBg h-52 md:h-72 md:px-16 lg:px-48 md:pt-16">
                 <div className="flex flex-col space-y-2">
                   <h1 className="font-black text-[1.625rem] md:text-[2.5rem]">
                     Hi {data?.insured_contact_name},

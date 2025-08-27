@@ -1596,7 +1596,7 @@ export default function ContactDetails() {
     );
     formData.append(
       "insured_company_name",
-      finalQuestionsDetails?.insured_company_name
+      contactDetails?.insured_contact_name
     );
 
     if (response && !response.newQuote && response?.data?.policies[0]) {

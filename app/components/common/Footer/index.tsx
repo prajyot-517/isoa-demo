@@ -5,7 +5,7 @@ const Footer = () => {
   const navigate = useNavigate();
 
   return (
-    <footer className="w-full min-h-[216px] px-6 m-0 leading-normal text-primaryBg bg-blue-brown-gradient shadow-2xl">
+    <footer className="w-full min-h-[216px] px-6 m-0 leading-normal text-primaryBg bg-blue-gradient shadow-2xl">
       <div className="h-full max-w-[1536px] mx-auto flex flex-col items-center space-y-10 px-[-8px] py-14 sm:px-2 md:px-14 3xl:px-40">
         <div className="w-full">
           <ul className=" flex flex-col justify-center items-center space-y-4 list-none m-0 p-0 font-medium text-base leading-6 underline sm:flex-row sm:space-y-0 md:justify-start">
@@ -36,10 +36,10 @@ const Footer = () => {
 
         <div className="w-full flex flex-col space-y-10 items-center justify-center md:flex-row md:space-y-0 md:space-x-8 md:justify-between md:items-start">
           <div className="font-medium text-sm leading-5">
-          ISOA Insurance is a health division of Unites States
-            . This information is only intended as a guide. Policy limits
-            and exclusions apply. Please refer to the policy wording for full
-            terms and conditions.
+          ISOA Insurance is a health division of Unites States.
+          This information is only intended as a guide. Policy limits
+          and exclusions apply. Please refer to the policy wording for full
+          terms and conditions.
           </div>
 
           <div className="w-[116px] flex-shrink-0 flex">

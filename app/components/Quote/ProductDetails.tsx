@@ -78,53 +78,115 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
     }
   };
 
-  useEffect(() => {
-    const transformedPlans = quoteOptions.map((q, idx) => ({
-      id: q.quote_option_id,
-      name: q.plan_display_name,
-      price: `$${q.total_payable.toFixed(2)}`,
-      priceNote: "per month",
-      bgColor:
-        idx === 0 ? "bg-gray-50" : idx === 1 ? "bg-blue-50" : "bg-orange-50",
-      borderColor:
-        idx === 0
-          ? "border-gray-200"
-          : idx === 1
-          ? "border-blue-200"
-          : "border-orange-200",
-      buttonColor: "bg-purple-800 hover:bg-purple-900",
-      features: [
-          { text: "Annual maximum", value: "Unlimited", visible: true },
-          {
-            text: "Per injury/sickness maximum",
-            value: `$${q.standard_coverage}`,
-            visible: true,
-          },
-          {
-            text: "Annual deductible in-network",
-            value: `$${q.standard_excess}`,
-            visible: true,
-          },
-          {
-            text: "Annual deductible out-of-network - $400",
-            value: "",
-            visible: false,
-          },
-          { text: "Copay Student Health Center - $15", value: "", visible: false },
-          { text: "Copay primary care physician - $30", value: "", visible: false },
-          { text: "Coinsurance in-network - 80%", value: "", visible: false },
-          { text: "Immunization & preventive care - $200", value: "", visible: false },
-          { text: "Medical evacuation - Unlimited", value: "", visible: false },
-          { text: "Repatriation of remains - Unlimited", value: "", visible: false },
-          { text: "Provider network - Aetna PPO", value: "", visible: false },
-        ],
-      quote_option_id_for_bind: q.quote_option_id,
-      quote_id_for_bind: quoteId,
-      policy_id: policyId
-    }));
+  // useEffect(() => {
+  //   const transformedPlans = quoteOptions.map((q, idx) => ({
+  //     id: q.quote_option_id,
+  //     name: q.plan_display_name,
+  //     price: `$${q.total_payable.toFixed(2)}`,
+  //     priceNote: "per month",
+  //     bgColor:
+  //       idx === 0 ? "bg-gray-50" : idx === 1 ? "bg-blue-50" : "bg-orange-50",
+  //     borderColor:
+  //       idx === 0
+  //         ? "border-gray-200"
+  //         : idx === 1
+  //         ? "border-blue-200"
+  //         : "border-orange-200",
+  //     buttonColor: "bg-purple-800 hover:bg-purple-900",
+  //     features: [
+  //         { text: "Annual maximum", value: "Unlimited", visible: true },
+  //         {
+  //           text: "Per injury/sickness maximum",
+  //           value: `$${q.standard_coverage}`,
+  //           visible: true,
+  //         },
+  //         {
+  //           text: "Annual deductible in-network",
+  //           value: `$${q.standard_excess}`,
+  //           visible: true,
+  //         },
+  //         {
+  //           text: "Annual deductible out-of-network - $400",
+  //           value: "",
+  //           visible: false,
+  //         },
+  //         { text: "Copay Student Health Center - $15", value: "", visible: false },
+  //         { text: "Copay primary care physician - $30", value: "", visible: false },
+  //         { text: "Coinsurance in-network - 80%", value: "", visible: false },
+  //         { text: "Immunization & preventive care - $200", value: "", visible: false },
+  //         { text: "Medical evacuation - Unlimited", value: "", visible: false },
+  //         { text: "Repatriation of remains - Unlimited", value: "", visible: false },
+  //         { text: "Provider network - Aetna PPO", value: "", visible: false },
+  //       ],
+  //     quote_option_id_for_bind: q.quote_option_id,
+  //     quote_id_for_bind: quoteId,
+  //     policy_id: policyId
+  //   }));
 
-    setPlans(transformedPlans);
-  }, []);
+  //   setPlans(transformedPlans);
+  // }, []);
+
+  useEffect(() => {
+    const transformedPlans = quoteOptions.map((q, idx) => {
+      let features = [
+        { text: "Annual maximum", value: "Unlimited", visible: true },
+        {
+          text: "Per injury/sickness maximum",
+          value: `$${q.standard_coverage || "0"}`,
+          visible: true,
+        },
+        {
+          text: "Annual deductible in-network",
+          value: `$${q.standard_excess || "0"}`,
+          visible: true,
+        },
+        {
+          text: "Annual deductible out-of-network - $400",
+          value: "",
+          visible: false,
+        },
+        { text: "Copay Student Health Center - $15", value: "", visible: false },
+        { text: "Copay primary care physician - $30", value: "", visible: false },
+        { text: "Coinsurance in-network - 80%", value: "", visible: false },
+        { text: "Immunization & preventive care - $200", value: "", visible: false },
+        { text: "Medical evacuation - Unlimited", value: "", visible: false },
+        { text: "Repatriation of remains - Unlimited", value: "", visible: false },
+        { text: "Provider network - Aetna PPO", value: "", visible: false },
+      ]
+
+      if (idx === 1) {
+        features = features.filter(
+          (feature) =>
+            !feature.text.includes("Medical evacuation") &&
+            !feature.text.includes("Repatriation of remains") &&
+            !feature.text.includes("Immunization & preventive care"),
+        )
+      }
+
+      if (idx === 2) {
+        features = features.filter(
+          (feature) =>
+            !feature.text.includes("Coinsurance in-network") &&
+            !feature.text.includes("Immunization & preventive care") &&
+            !feature.text.includes("Medical evacuation") &&
+            !feature.text.includes("Repatriation of remains"),
+        )
+      }
+
+      return {
+        id: q.quote_option_id || `plan-${idx}`,
+        name: q.plan_display_name || `Plan ${idx + 1}`,
+        price: `$${q.total_payable?.toFixed(2) || "0.00"}`,
+        priceNote: "per month",
+        features,
+        quote_option_id_for_bind: q.quote_option_id || "",
+        quote_id_for_bind: quoteId || "",
+        policy_id: policyId || "",
+      }
+    })
+
+    setPlans(transformedPlans)
+  }, [])
 
   // quoteOptions, quoteId, policyId
 

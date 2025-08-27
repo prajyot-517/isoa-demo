@@ -231,6 +231,7 @@ import { bindQuote } from "~/services/quote.api";
 import { SUCCESS } from "~/constants/string";
 import PolicyProgressBar from "~/components/common/PolicyProgressBar";
 import { useAppContext } from "~/context/ContextProvider";
+import PolicyStartDateIcon from "~/components/FinalQuestionsForm/SVGIcons/PolicyStartDateIcon";
 
 export default function PaymentDetails() {
   const { stepState, setStepState } = useAppContext();
@@ -285,9 +286,9 @@ export default function PaymentDetails() {
     bindForm.append(
       "bindQuotePayload",
       JSON.stringify({
-        quote_id_for_bind:quoteId,
-        policy_id:policyId,
-        quote_option_id_for_bind:quoteOptionId,
+        quote_id_for_bind: quoteId,
+        policy_id: policyId,
+        quote_option_id_for_bind: quoteOptionId,
       })
     );
     submit(bindForm, { method: "POST" });
@@ -492,10 +493,9 @@ export async function action({ request }: ActionFunctionArgs) {
   const payload = JSON.parse(formData.get("bindQuotePayload") as string);
 
   const response = await bindQuote(session, payload);
-
   if (response?.status?.message === SUCCESS) {
     return json(
-      { response: { isQuoteBound: true } },
+      { response: { isQuoteBound: true} },
       { headers: { "Set-Cookie": await commitSession(session) } }
     );
   }
