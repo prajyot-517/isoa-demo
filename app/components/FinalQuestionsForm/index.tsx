@@ -131,7 +131,8 @@ const FinalQuestionsForm = ({
 
   return (
     <div className="">
-      <div className="px-8 py-10 rounded-md xl:py-6 xl:px-2">
+      {/* <div className="px-8 py-10 rounded-md xl:py-6 xl:px-2"> */}
+      <div className="py-10 rounded-md xl:py-6 xl:px-2">
         <form className="flex flex-col space-y-16 xl:px-7 text-primaryBg">
           {/* Insurance History */}
           {/* <div className="flex flex-col space-y-12">

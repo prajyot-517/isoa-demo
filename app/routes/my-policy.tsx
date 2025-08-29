@@ -65,6 +65,7 @@ const MyPolicy = () => {
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
   const policyId = searchParams.get("policyId");
+  const features = JSON.parse(searchParams.get("features") || "[]");
   const submit = useSubmit();
   const data = response?.data?.policies[0];
 
@@ -345,6 +346,7 @@ const MyPolicy = () => {
               <div className="md:px-12 lg:px-40">
                 <PolicyDetailsCard
                   responseData={data}
+                  featuresData={features}
                   handleDownloadDocument={handleDownloadDocument}
                   policyId={policyId}
                   succeedingBoundOrCancelledPolicy={

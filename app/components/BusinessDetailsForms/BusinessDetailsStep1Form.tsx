@@ -51,11 +51,11 @@ const BusinessDetailsStep1Form: React.FC<props> = ({
   ];
 
   useEffect(() => {
-    setSearchTerm(value);
-    if (value) {
+    if (businessDetails?.school) {
+      setSearchTerm(businessDetails?.school);
       setItemSelected(true);
     }
-  }, []);
+  }, [businessDetails?.school]);
 
   const filteredSchools =
     searchTerm.length >= 3
@@ -80,8 +80,9 @@ const BusinessDetailsStep1Form: React.FC<props> = ({
       <div className="px-8 py-10 rounded-md md:py-20">
         <Form className="max-w-[760px] mx-auto">
           <div className="flex flex-col justify-center items-center font-extrabold text-2xl text-primary space-y-8">
-            <div className="flex items-center space-x-4 w-full">
-              <label htmlFor="industry_code" className="w-40">
+            {/* <div className="flex items-center space-x-4 w-full"> */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-4 w-full">
+              <label htmlFor="industry_code" className="w-64 sm:w-64">
                 My visa status
               </label>
               <select
@@ -94,14 +95,14 @@ const BusinessDetailsStep1Form: React.FC<props> = ({
                     visa_status: e.target.value,
                     school: schoolDisableStatus.has(e.target.value)
                       ? ""
-                      : prev?.visa_status ?? "",
+                      : prev?.school ?? "",
                   }));
                   if (schoolDisableStatus.has(e.target.value)) {
                     setSearchTerm("");
                     setShowList(false);
                   }
                 }}
-                className="w-full mx-4 mt-[-4px] border-b-2 border-primaryBg text-lg outline-none lg:w-fit"
+                className="mx-4 border-b-2 border-primaryBg text-lg outline-none w-[13.5rem] mt-4 sm:mt-0 sm:w-52 lg:w-fit"
                 id="visa"
               >
                 <option value="" disabled hidden>
@@ -164,7 +165,7 @@ const BusinessDetailsStep1Form: React.FC<props> = ({
 
             <div className="flex items-center space-x-4 w-full">
               <div className="flex flex-col items-center sm:flex-row sm:space-x-4">
-                <label className="w-40">My school</label>
+                <label className="w-64">My school</label>
                 <div className="relative md:mt-[-4px] md:mx-4">
                   <input
                     type="text"
@@ -185,6 +186,7 @@ const BusinessDetailsStep1Form: React.FC<props> = ({
                         ? "bg-gray-100 cursor-not-allowed"
                         : ""
                     }`}
+                    id="school"
                   />
                   {showList &&
                     searchTerm.length >= 3 &&
@@ -216,7 +218,7 @@ const BusinessDetailsStep1Form: React.FC<props> = ({
 
             <div className="flex items-center space-x-4 w-full">
               <div className="flex flex-col items-center sm:flex-row sm:space-x-4">
-                <label className="w-40">My age</label>
+                <label className="w-64">My age</label>
                 <div className="relative md:mt-[-4px] md:mx-4">
                   {/* <span className="absolute inset-y-0 bottom-1 left-0 px-1 flex items-center">
                     $
@@ -257,7 +259,6 @@ const BusinessDetailsStep1Form: React.FC<props> = ({
                   </p>
                 )}
               </div> */}
-              
             </div>
           </div>
 

@@ -78,7 +78,7 @@ const GetInTouchCard = () => {
               </p>
             </div>
           </div>
-          {/* <div className="w-60 mt-3 sm:mt-0">
+          <div className="w-60 mt-3 sm:mt-0">
             <Button
               onClick={() => {
                 navigate("/contact-us");
@@ -90,7 +90,7 @@ const GetInTouchCard = () => {
               tooltipContent=""
               id="get_in_touch_contact_us"
             />
-          </div> */}
+          </div>
         </div>
       </div>
     </div>
