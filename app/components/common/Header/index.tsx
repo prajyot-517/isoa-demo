@@ -12,7 +12,7 @@ const Header = () => {
             <img
               src={isoa_logo}
               alt="Logo"
-              className="w-[95px] h-[44px] md:w-[250px] md:h-[50px]"
+              className="w-[140px] h-[44px] md:w-[250px] md:h-[50px]"
             />
           </a>
         </div>

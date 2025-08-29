@@ -253,6 +253,7 @@ export default function PaymentDetails() {
   const [searchParams] = useSearchParams();
 
   const price = searchParams.get("price");
+  const features = JSON.parse(searchParams.get("features") || "[]");
   const quoteId = searchParams.get("quote_id_for_bind");
   const quoteOptionId = searchParams.get("quote_option_id_for_bind");
   const policyId = searchParams.get("policy_id");
@@ -313,7 +314,7 @@ export default function PaymentDetails() {
       cvv: "",
       cardHolder: "",
     });
-    navigate(`/my-policy?policyId=${policyId}`);
+    navigate(`/my-policy?policyId=${policyId}&features=${encodeURIComponent(JSON.stringify(features))}`);
   };
 
   if (paymentSuccess) {

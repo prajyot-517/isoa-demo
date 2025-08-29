@@ -46,7 +46,7 @@ const Footer = () => {
             <img
               src={iso_logo}
               alt="Logo"
-              className="w-full h-[53px] md:mt-[-16px]"
+              className="w-full h-[60px] md:mt-[-16px]"
             />
           </div>
         </div>

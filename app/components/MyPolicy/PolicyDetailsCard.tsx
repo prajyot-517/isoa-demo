@@ -20,6 +20,7 @@ type SucceedingPolicy = {
 };
 
 interface PolicyDetailsCardProps {
+  featuresData: any;
   responseData: any;
   handleDownloadDocument: (path: string, name: string) => void;
   policyId: any;
@@ -29,6 +30,7 @@ interface PolicyDetailsCardProps {
 }
 
 const PolicyDetailsCard = ({
+  featuresData,
   responseData,
   handleDownloadDocument,
   policyId,
@@ -201,6 +203,22 @@ const PolicyDetailsCard = ({
                 {responseData?.effective_end_date}
               </p>
             </div> */}
+          </div>
+          <hr />
+          <div className="bg-softBg rounded-md shadow-md w-full max-w-sm sm:max-w-md md:w-[22rem] p-4 sm:p-6">
+            <ul className="space-y-4 text-primaryBg">
+              {featuresData?.map((item: any, index: number) => (
+                <li key={index}>
+                  <span className="font-semibold">{item.text}</span>
+                  {item.value && (
+                    <>
+                      <br />
+                      <span className="text-lg font-bold">{item.value}</span>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
@@ -531,8 +549,8 @@ const PolicyDetailsCard = ({
               information={
                 <p className="ml-7 font-medium text-sm text-primaryBg">
                   You will receive an in-depth UpGuard report within 1-3
-                  business days of buying a ISOA Health Insurance policy. Did not
-                  receive it?{" "}
+                  business days of buying a ISOA Health Insurance policy. Did
+                  not receive it?{" "}
                   <span
                     className="text-secondary cursor-pointer underline"
                     onClick={() => navigate("/contact-us")}

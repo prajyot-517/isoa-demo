@@ -15,6 +15,7 @@ const PlanCard = ({ plan }) => {
 
   const handleBuyNow = () => {
   const queryParams = new URLSearchParams({
+    features: JSON.stringify(plan?.features),
     price: plan?.price,
     quote_id_for_bind: plan?.quote_id_for_bind,
     quote_option_id_for_bind: plan?.quote_option_id_for_bind,
@@ -92,7 +93,7 @@ const PlanCard = ({ plan }) => {
           ))}
 
           {isExpanded &&
-            hiddenFeatures.map((feature, index) => (
+            hiddenFeatures?.map((feature, index) => (
               <div
                 key={`hidden-${index}`}
                 className="flex items-start space-x-3"

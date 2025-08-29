@@ -154,22 +154,22 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
         { text: "Provider network - Aetna PPO", value: "", visible: false },
       ]
 
-      if (idx === 1) {
-        features = features.filter(
-          (feature) =>
-            !feature.text.includes("Medical evacuation") &&
-            !feature.text.includes("Repatriation of remains") &&
-            !feature.text.includes("Immunization & preventive care"),
-        )
-      }
-
-      if (idx === 2) {
+      if (idx === 0) {
         features = features.filter(
           (feature) =>
             !feature.text.includes("Coinsurance in-network") &&
             !feature.text.includes("Immunization & preventive care") &&
             !feature.text.includes("Medical evacuation") &&
             !feature.text.includes("Repatriation of remains"),
+        )
+      }
+
+      if (idx === 2) {
+        features = features.filter(
+          (feature) =>
+            !feature.text.includes("Medical evacuation") &&
+            !feature.text.includes("Repatriation of remains") &&
+            !feature.text.includes("Immunization & preventive care"),
         )
       }
 
@@ -185,7 +185,11 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
       }
     })
 
-    setPlans(transformedPlans)
+     const reordered = [transformedPlans[0], transformedPlans[2], transformedPlans[1]];
+
+     setPlans(reordered)
+
+    // setPlans(transformedPlans)
   }, [])
 
   // quoteOptions, quoteId, policyId
@@ -1558,7 +1562,7 @@ const ProductDetails: React.FC<ProductDetailsProps> = ({
           </div>
         </div> */}
 
-        <div className="min-h-screen bg-gray-100 py-8 px-4">
+        <div className="bg-gray-100 py-8 px-4">
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-wrap justify-center gap-6">
               {plans?.map((plan) => (
